@@ -18,90 +18,98 @@ namespace Programmieraufgaben_Array_A4_A5
             Eingabe: s -aus 
             Eingabe: m maus 
             */
-            //Aufgabe04_Mein_HangMan();
-            DozentAufgabe04();
 
+            //DozentAufgabe04();
+            Meine_Aufgabe04();
         }
-        static void Aufgabe04_Mein_HangMan()
+
+        static void Meine_Aufgabe04()
         {
-
-
-            // Schritt 1: Wortauswahl und Vorbereitung
-
-            string[] worte = { "mensch", "computer", "auto", "hand", "kollege", "rot", "tag" };
-
-            int zufall = new Random().Next(0, worte.Length);
+            string[] worte = { "maus", "computer", "auto", "hand", "haus" };
+            
+            Random random = new Random();
+            int zufall = random.Next(0, worte.Length);
             string wort = worte[zufall];
-
-            Console.WriteLine($"Das gesuchte Wort besteht aus {wort.Length} Buchstaben.");
-
+            // Wort in ein Char-Array umwandeln
             char[] chars = wort.ToCharArray();
+            // Array für die geratenen Buchstaben
             char[] rat = new char[chars.Length];
 
-            Arrayausgabe(rat);
-
-            // Schritt 2: Anzahl der Versuche
-
+            // Alle Positionen mit '-' füllen
+            for (int i = 0; i < rat.Length; i++)
+            {
+                rat[i] = '-';
+            }
             int versuche = wort.Length * 2;
-            Console.WriteLine($"Sie haben {versuche} Versuche.");
-
-            // Schritt 3: Buchstabeneingabe vorbereiten
-
             bool gewonnen = false;
-
-            // Schritt 6 und 7: Wiederholung und Abbruchbedingung
-
+            Console.WriteLine($"Das Wort hat {wort.Length} Buchstaben.");
+            // Spiel wiederholen, solange man nicht gewonnen hat
+            // und noch Versuche übrig sind
             do
             {
-                Console.Write("Gib einen Buchstaben zum Erraten ein: ");
-                char buchstabe = Convert.ToChar(Console.ReadLine().ToLower()[0]);
+                Console.Write("Gib einen Buchstaben ein: ");
+                char buchstabe = char.ToLower(Console.ReadLine()[0]);
+                bool gefunden = false;
 
-                // Schritt 4: Buchstaben überprüfen
-
-                for (int j = 0; j < chars.Length; j++)
+                // Buchstaben im Wort suchen
+                for (int i = 0; i < chars.Length; i++)
                 {
-                    if (buchstabe == chars[j])
+                    if (buchstabe == chars[i])
                     {
-                        rat[j] = buchstabe;
+                        rat[i] = buchstabe;
+                        gefunden = true;
                     }
-                        
-                    for(int k = 0; k < rat.Length; k++)
-                    {
-                        if (rat[k] == '_')
-                        {
-                            //stop = false;
-                            break;
-                        }
-                    }
-                    //if (stop)// muss noch Weiter schreiben.
-                    {
-                            
-                    }
-
-
                 }
 
-                // Schritt 5: Ergebnis anzeigen
+                // Prüfen, ob der Buchstabe gefunden wurde
+                if (gefunden)
+                {
+                    Console.WriteLine("Richtig geraten!");
+                }
+                else
+                {
+                    versuche--;
+                    Console.WriteLine("Falsch geraten!");
+                }
 
-                Arrayausgabe(rat);
+                // Aktuellen Spielstand anzeigen
+                foreach (char zeichen in rat)
+                {
+                    Console.Write(zeichen + " ");
+                }
+
+                Console.WriteLine();
+                Console.WriteLine($"Noch {versuche} Versuche.");
+
+                // Prüfen, ob noch ein '-' vorhanden ist
+                gewonnen = true;
+
+                for (int i = 0; i < rat.Length; i++)
+                {
+                    if (rat[i] == '-')
+                    {
+                        gewonnen = false;
+                    }
+                }
 
             }
             while (!gewonnen && versuche > 0);
-        }        
 
-        static void Arrayausgabe(char[] a)
-        {
-            foreach (var z in a)
+            // Spielergebnis anzeigen
+            if (gewonnen)
             {
-                Console.Write(z + " ");
+                Console.WriteLine("Glückwunsch! Du hast das Wort erraten!");
             }
-            Console.WriteLine();
-        }
-
-        
+            else
+            {
+                Console.WriteLine($"Leider verloren! Das Wort war: {wort}");
+            }
+        }//Ende meine 
         static void DozentAufgabe04()
         {
-            string[] alphabet = { "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "ä", "ö", "ü" };
+            string[] alphabet = { "a", "b", "c", "d", "e", "f", "g", "h", "i", "j",
+            "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x",
+            "y", "z", "ä", "ö", "ü" };
             string gesucht = "Bahnhof";
             char[] gefunden = new char[gesucht.Length];
             for (int i = 0; i < gefunden.Length; i++)

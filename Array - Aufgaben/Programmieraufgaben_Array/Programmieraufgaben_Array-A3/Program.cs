@@ -11,11 +11,12 @@
             */
             //Aufgabe03_Mein();
             //
-            DozentA3();
+            //DozentA3();
+            NochVariant();
         }
         static void Aufgabe03_Mein()
         {
-            int[] array = { 1, 2, 3, 4, 5, 1, 2, 3, 6, 0, 7 ,  3};
+            int[] array = { 1, 2, 3, 4, 5, 1, 2, 3, 6, 0, 7, 3};
             int[] neuarray = new int[array.Length];
             int test;
             int index = 0;
@@ -92,6 +93,43 @@
             }//ende temp belegen
             foreach (int z in tempZ)
                 Console.Write(z + " ");
+
+        }
+        static void NochVariant()
+        {
+
+            int[] zahlen = { 0, 9, 2, 3, 5, 7, 8, 9, 8, 7, 5, 6, 2, 4, 9, 6 };
+
+            // Neues Array erstellen
+            int[] neuarray = new int[zahlen.Length];
+            int index = 0;
+            for (int i = 0; i < zahlen.Length; i++)
+            {
+                bool vorhanden = false;
+
+                // Prüfen, ob die Zahl bereits im neuen Array existiert
+                for (int j = 0; j < index; j++)
+                {
+                    if (zahlen[i] == neuarray[j])
+                    {
+                        vorhanden = true;
+                        break;
+                    }
+                }
+
+                // Zahl hinzufügen, wenn sie noch nicht vorhanden ist
+                if (!vorhanden)
+                {
+                    neuarray[index] = zahlen[i];
+                    index++;
+                }
+            }
+
+            // Ergebnis ausgeben
+            for (int i = 0; i < index; i++)
+            {
+                Console.Write(neuarray[i] + " ");
+            }
 
         }
     }
