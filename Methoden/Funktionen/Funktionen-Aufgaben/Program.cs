@@ -70,10 +70,10 @@ namespace Funktionen_Aufgaben
 
 
             /*
-             Schreiben sie eine Prozedur, die anhand ihres BMIs eine Gewichtskategorie ausgibt 
+             7.) Schreiben sie eine Prozedur, die anhand ihres BMIs eine Gewichtskategorie ausgibt 
             (z.B. „Untergewicht“ unter 18.5, „Normalgewicht“ 18.5-24.9, „Übergewicht“ 25.0-29.9, …)
              */
-
+            Aufgabe07(bmi);
 
         }
         static double Aufgabe01(double zahl)
@@ -110,6 +110,17 @@ namespace Funktionen_Aufgaben
             Double BMI = a /b;
             return BMI;
         }
-
+        static void Aufgabe07(double a)
+        {
+            if(a < 18.5)
+                Console.WriteLine("„Untergewicht“");
+            else if (a>=18.5 || a <= 24.9)
+                Console.WriteLine("„Normalgewicht“");
+            else if (a > 24.9 || a <= 29.9)
+                Console.WriteLine("„Übergewicht“");
+            else
+                Console.WriteLine("Keine Ahnung Mann!!");
+        }
+        
     }
 }
