@@ -34,43 +34,43 @@
                 {
                     if (i == 0)
                     {
-                        Console.Write(0);
+                        Console.Write(i);
                     }
                     else if (i == 1)
                     {
-                        Console.Write(1);
+                        Console.Write(i);
                     }
                     else if (i == 2)
                     {
-                        Console.Write(2);
+                        Console.Write(i);
                     }
                     else if (i == 3)
                     {
-                        Console.Write(3);
+                        Console.Write(i);
                     }
                     else if (i == 4)
                     {
-                        Console.Write(4);
+                        Console.Write(i);
                     }
                     else if (i == 5)
                     {
-                        Console.Write(5);
+                        Console.Write(i);
                     }
                     else if (i == 6)
                     {
-                        Console.Write(6);
+                        Console.Write(i);
                     }
                     else if (i == 7)
                     {
-                        Console.Write(7);
+                        Console.Write(i);
                     }
                     else if (i == 8)
                     {
-                        Console.Write(8);
+                        Console.Write(i);
                     }
                     else if (i == 9)
                     {
-                        Console.Write(9);
+                        Console.Write(i);
                     }
                 }
                 Console.WriteLine();
