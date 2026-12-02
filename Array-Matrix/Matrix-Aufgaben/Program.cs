@@ -25,6 +25,8 @@
             Console.WriteLine("Mit welcher Zahl möchten Sie die Matrix füllen?");
             int zahl = Convert.ToInt32(Console.ReadLine());
             SchreibeZahlInMxNMatrix(matrix03,zahl);
+
+            //Aufgabe 7:
         }
         static void ZeigeZahlenQuadrat()
         {
