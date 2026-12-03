@@ -1,4 +1,7 @@
-﻿namespace Matrix_Aufgaben
+﻿using System.ComponentModel.Design;
+using System.Numerics;
+
+namespace Matrix_Aufgaben
 {
     internal class Program
     {
@@ -22,11 +25,32 @@
 
             //Aufgabe 6:
             int[,] matrix03 = new int[10, 10]; 
-            Console.WriteLine("Mit welcher Zahl möchten Sie die Matrix füllen?");
+            Console.Write("Mit welcher Zahl möchten Sie die Matrix füllen: ");
             int zahl = Convert.ToInt32(Console.ReadLine());
             SchreibeZahlInMxNMatrix(matrix03,zahl);
 
             //Aufgabe 7:
+            /* Legen Sie eine weitere Variable mit dem Namen: matrix_2 vom Typ MxNMatrix an
+            und füllen Sie die Matrix mit der Zahl 2 und 
+            überprüfen Sie Ihr Ergebnis mit der Prozedur ZeigeBestimmteMxNMatrix*/
+            //ist gleich wie 06 weil ich 6 schon größe geschriben habe, als es verlangt wurde.
+            int[,] matrix04 = new int[10, 10]; 
+            Console.Write("Mit welcher Zahl möchten Sie die Matrix füllen: ");
+            int zahl2 = Convert.ToInt32(Console.ReadLine());
+            SchreibeZahlInMxNMatrix(matrix04,zahl2);
+
+
+            /*Aufgabe 8:
+            Schreiben Sie die Funktion mit dem Namen MxNMatrixBerechnung, welche elementweise die Addition 
+            und Subtraktion von zwei Matrizen gestattet Als Argumente soll der Funktion zwei MxN-Matrizen 
+            und ein Zeichen übergeben werden. Abhängig davon, ob das Zeichen ein + oder ein Minuszeichen war, 
+            wird die Matrizen-Addition- oder Subtraktion durchgeführt. Überprüfen Sie Ihr Ergebnis, 
+            indem Sie matrix_1 den Wert 8 und matrix_2 den Wert 2 zuordnen.
+            Als Ergebnis der Addition wird eine Ergebnismatrix mit der Zahl 10 in sämtlichen Feldern erwartet;
+            bei der Subtraktion sollte das Ergebnis eine mit der Zahl 6 gefüllten Ergebnismatrix sein.*/
+            Console.WriteLine("gib '+' wenn du die Matrize Addition und '-' wenn Subtraktion durchführen möchtest");
+            string zeichen = Console.ReadLine(); 
+            MxNMatrixBerechnung(matrix03, matrix04, zeichen);
         }
         static void ZeigeZahlenQuadrat()
         {
@@ -141,6 +165,33 @@
                 }
                 Console.WriteLine();
             }
+        }
+        static void MxNMatrixBerechnung(int[,] matrix1, int[,] matrix2,string zeichen)
+        {
+            int[,] summatrix = new int[10, 10];
+            if (zeichen == "+")
+            {
+                for (int i = 0; i < matrix1.GetLength(0); i++)
+                {
+                    for (int j = 0; j < matrix1.GetLength(1); j++)
+                    {
+                        summatrix[i, j] = matrix1[i, j] + matrix2[i, j];
+                    }
+                }
+                MxNMatrixAusgeben(summatrix);
+            }
+            else if (zeichen == "-")
+            {
+                for (int i = 0; i < matrix1.GetLength(0); i++)
+                {
+                    for (int j = 0; j < matrix1.GetLength(1); j++)
+                    {
+                        summatrix[i, j] = matrix1[i, j] - matrix2[i, j];
+                    }
+                }
+                MxNMatrixAusgeben(summatrix);
+            }
+            else { Console.WriteLine("Du hast einen falschen Zeichnen eingegeben!!"); }
         }
     }
 }
