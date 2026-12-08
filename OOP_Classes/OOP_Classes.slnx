@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Klassen_BeiSpiel/Klassen_BeiSpiel.csproj" />
+  <Project Path="Klasse_Uhr_Aufgabe/Klasse_Uhr_Aufgabe.csproj" Id="2a8474cb-6e74-43f3-9247-588caaac111d" />
+  <Project Path="OOP_Klassen/OOP_Klassen.csproj" />
+  <Project Path="TV-Klasse/TV-Klasse.csproj" />
+</Solution>
