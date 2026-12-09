@@ -4,11 +4,11 @@ namespace Klasse_Uhr_Aufgabe
 {
     class Uhr
     {
-        public int stunde;
-        public int minute;
-        public int weckStunden;
-        public int weckMinuten;
-        public bool weckerAktiv;
+        private int stunde;
+        private int minute;
+        private int weckStunden;
+        private int weckMinuten;
+        private bool weckerAktiv;
 
         public void SetzeZeit(int stu, int min)
         {
@@ -24,7 +24,7 @@ namespace Klasse_Uhr_Aufgabe
         }
         public void ZeigeZeit()
         {
-            Console.WriteLine($"Es ist {stunde:D2}:{minute:D2} Uhr");
+            Console.WriteLine($"Es ist {stunde:D2}:{minute:D2} Uhr.");
         }
         public void Tick()
         {
@@ -46,11 +46,18 @@ namespace Klasse_Uhr_Aufgabe
             if (weckerAktiv && stunde == weckStunden && minute == weckMinuten)
             {
                 Console.WriteLine("RIIIIING!");
+                Console.WriteLine("Schlummern?");
+                if (Console.ReadKey().KeyChar == 'y') //köönte besser sein, aber hab keinen Bock.
+                {
+                    Console.WriteLine();
+                    Schlummern();
+                }
+                else
+                {
+                    Console.WriteLine();
+                    WeckerAus();
+                }
             }
-        }
-        public bool IstWeckerAktiv()
-        {
-            return weckerAktiv;
         }
         public void Vorstellen(int x)
         {
@@ -60,9 +67,9 @@ namespace Klasse_Uhr_Aufgabe
                 return;
             }
             minute = minute + x;
-            while(minute >= 60)
+            while (minute >= 60)
             {
-                minute = minute-60;
+                minute = minute - 60;
                 stunde++;
                 if (stunde >= 24)
                 {
@@ -90,16 +97,18 @@ namespace Klasse_Uhr_Aufgabe
             weckerAktiv = false;
             Console.WriteLine("Wecker wurde ausgeschaltet.");
         }
+        public bool IstWeckerAktiv()
+        {
+            return weckerAktiv;
+        }
         public void Schlummern()
         {
-            if (!weckerAktiv)
-            {
-                Console.WriteLine("Der Wecker ist nicht aktiv.");
-                return;
-            }
-
+            //if (!weckerAktiv) nicht notwendig hier.
+            //{
+            //    Console.WriteLine("Der Wecker ist nicht aktiv.");
+            //    return;
+            //}
             weckMinuten += 5;
-
             if (weckMinuten >= 60)
             {
                 weckMinuten -= 60;
@@ -119,54 +128,18 @@ namespace Klasse_Uhr_Aufgabe
     {
         static void Main(string[] args)
         {
-            Uhr test = new Uhr();
+            Uhr eins = new Uhr();
+            eins.SetzeZeit(23, 40);
+            eins.SetzeZeit(99, 5990);
+            eins.StelleWecker(23, 57);
+            eins.StelleWecker(999, 999);
 
-            test.SetzeZeit(10, 58);
-            test.Tick();
-            test.Tick();
-
-            Console.WriteLine("meinUhr");
-            Uhr meinUhr = new Uhr();
-            meinUhr.SetzeZeit(108,30);
-            meinUhr.ZeigeZeit();
-            meinUhr.Tick();
-
-            Console.WriteLine();
-            meinUhr.Tick();
-            Console.WriteLine("\nLondon");
-            Uhr london = new Uhr();
-            london.SetzeZeit(23, 59);
-            london.ZeigeZeit();
-            london.Tick();
-            Console.WriteLine("\nErbil");
-            Uhr erbil = new Uhr();
-            erbil.SetzeZeit(00,00);
-            erbil.ZeigeZeit();
-            erbil.Tick();
-            Console.WriteLine("\nTokyo");
-            Uhr tokyo = new Uhr();
-            tokyo.SetzeZeit(23,50);
-            tokyo.ZeigeZeit();
-            tokyo.Tick();
-            Console.WriteLine("Wie viel Minuten wollen Sie die Zeit vorstellen");
-            int anzahl = Convert.ToInt32(Console.ReadLine());
-            tokyo.Vorstellen(anzahl);
-
-            Uhr meinWecker = new Uhr();
-
-            meinWecker.SetzeZeit(6, 55);
-            meinWecker.StelleWecker(7, 0);
-
-            bool geschlummert = false;
-
-            for (int i = 0; i < 20; i++)
+            //eins.Vorstellen(250);
+            while (true)
             {
-                meinWecker.Tick();
-
-                if (!geschlummert && meinWecker.IstWeckerAktiv())
-                {
-                    // Hier kommt später die Schlummern-Logik
-                }
+                eins.Tick();
+                eins.ZeigeZeit();
+                Thread.Sleep(200);
             }
 
         }

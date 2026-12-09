@@ -1,6 +1,9 @@
 <Solution>
+  <Project Path="Fahrrad_Klasse/Fahrrad_Klasse.csproj" Id="d75fe734-cfce-43a8-9cc9-66bc7cc09167" />
   <Project Path="Klassen_BeiSpiel/Klassen_BeiSpiel.csproj" />
   <Project Path="Klasse_Uhr_Aufgabe/Klasse_Uhr_Aufgabe.csproj" Id="2a8474cb-6e74-43f3-9247-588caaac111d" />
+  <Project Path="Mensch_Klasse/Mensch_Klasse.csproj" Id="eaff9957-b560-49c4-90fc-20e6d5f9a3fb" />
   <Project Path="OOP_Klassen/OOP_Klassen.csproj" />
+  <Project Path="Punktekonto_Klasse/Punktekonto_Klasse.csproj" Id="6a4ab38c-536c-40de-869a-ba4b8868b40e" />
   <Project Path="TV-Klasse/TV-Klasse.csproj" />
 </Solution>
