@@ -34,7 +34,7 @@
                     break;
                 }
             }
-            Console.WriteLine($"Die akteulle Verkehrspunkte:{_totalpunkte}.");
+            Console.WriteLine($"\nDie akteulle Verkehrspunkte:{_totalpunkte}.");
             Punkteprüf();
         }
         public void SchweresDelikt()
@@ -54,7 +54,7 @@
                     break;
                 }
             }
-            Console.WriteLine($"Die akteulle Verkehrspunkte:{_totalpunkte}.");
+            Console.WriteLine($"\nDie akteulle Verkehrspunkte:{_totalpunkte}.");
             Punkteprüf();
         }
         public void Punktestand()
@@ -105,6 +105,7 @@
             ////fahrer1.LeichterVerstoß();
             //fahrer1.LeichterVerstoß();
             //fahrer1.LeichterVerstoß();
+
             //c)
             Punktekonto[] konton = new Punktekonto[3];
             for (int i = 0; i < konton.Length; i++)
@@ -122,12 +123,9 @@
                 }
                 else
                     konton[kontoIndex].SchweresDelikt();
-                for (int i = 0; i < konton.Length; i++)
-                {
-                    if (konton[i].Getverbotmeldung())
-                        brech = false;
+                if (konton[0].Getverbotmeldung()&& konton[1].Getverbotmeldung() && konton[2].Getverbotmeldung())
+                    brech = false;
 
-                }
             }
             foreach(var red in konton)
             {
