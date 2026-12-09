@@ -8,7 +8,7 @@
     {
         private int[] _suenden;
         //private Verkehrssünden _suendeArt;
-        private int _totalpunkte;
+        private int _totalpunkte;//könnte auch mit _suenden.Sum() gemacht werden.
         private bool _verbotmeldung;
 
         public Punktekonto()
@@ -24,7 +24,7 @@
                 if (_suenden[i] == 0)
                 {
                     _suenden[i] = 1;
-                    _totalpunkte += _suenden[i];
+                    _totalpunkte += _suenden[i];//könnte auch mit _suenden.Sum() gemacht werden.
                     if (_suenden[_suenden.Length - 1] != 0)
                     {
                         Console.WriteLine($"Ihr Punktekonto ist bereits vOll.");
@@ -44,7 +44,7 @@
                 if (_suenden[i] == 0)
                 {
                     _suenden[i] = 2;
-                    _totalpunkte += _suenden[i];
+                    _totalpunkte += _suenden[i];//könnte auch mit _suenden.Sum() gemacht werden.
                     if (_suenden[_suenden.Length - 1] != 0)
                     {
                         Console.WriteLine($"Ihr Punktekonto ist bereits vOll.");
