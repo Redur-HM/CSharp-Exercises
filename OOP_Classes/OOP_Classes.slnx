@@ -6,4 +6,5 @@
   <Project Path="OOP_Klassen/OOP_Klassen.csproj" />
   <Project Path="Punktekonto_Klasse/Punktekonto_Klasse.csproj" Id="6a4ab38c-536c-40de-869a-ba4b8868b40e" />
   <Project Path="TV-Klasse/TV-Klasse.csproj" />
+  <Project Path="Warenhaus_Klasse/Warenhaus_Klasse.csproj" Id="3e205ad1-573f-4648-9219-1f94f40baa02" />
 </Solution>
